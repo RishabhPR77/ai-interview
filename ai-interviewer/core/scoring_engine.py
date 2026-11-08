@@ -233,12 +233,23 @@ def generate_final_report(session: dict) -> dict:
     heatmap = build_behavioral_heatmap(conversation)
     answered = answered_count(conversation)
 
+    # Number questions exactly as the report page does (introduction not counted,
+    # follow-ups numbered in order) so "In Q3, …" in the summary matches what the
+    # candidate sees. Follow-ups are labelled, so the model doesn't read the
+    # numbering as the count of planned questions.
     transcript_lines = []
-    for i, entry in enumerate(conversation):
-        if entry.get("is_intro") or entry.get("skipped"):
+    number = 0
+    for entry in conversation:
+        if entry.get("is_intro"):
             continue
+        number += 1
+        if entry.get("skipped"):
+            continue
+        label = f"Q{number}"
+        if entry.get("is_follow_up"):
+            label += " (follow-up to the previous question, not a planned question)"
         transcript_lines.append(
-            f"Q{i + 1}: {entry['question_text']}\n"
+            f"{label}: {entry['question_text']}\n"
             f"A: {entry['answer_text']}\n"
             f"Scores: content={entry['content_score']}, "
             f"communication={entry['communication_score']}, "
