@@ -241,6 +241,12 @@ Overall score: {overall_score}/100
 
 Questions answered: {questions_answered} of {total_questions} ({completion_pct}% complete)
 
+HOW TO COUNT QUESTIONS: the "Questions answered" line above is the ONLY source for how many
+questions were planned and answered. Never work it out from the Q-numbers in the transcript:
+those match the candidate's report, the introduction is not shown, and follow-ups are extra
+probes that are not planned questions. If completion is 100%, do not call the interview
+incomplete.
+
 CRITICAL — INCOMPLETE INTERVIEW RULE:
 If completion is below 50% (fewer than half the planned questions were answered), this is an
 INCOMPLETE interview and CANNOT receive a confident hire/no-hire verdict, regardless of how

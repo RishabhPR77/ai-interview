@@ -2,7 +2,7 @@
 
 An end-to-end **AI interview practice platform**. A candidate pastes a **job description**, uploads a **resume**, and is interviewed on video by an AI that generates **adaptive, role-tailored questions** — then receives a detailed performance report scored on **content, audio behavior, and video behavior**.
 
-**🔗 Live app: https://tejaskrit-rishabh.koreacentral.cloudapp.azure.com** — sign in with your email, add an API key from any supported provider (Groq has a free tier), and start an interview. It runs on Azure for Students; see [Production & deployment](#production--deployment) to host your own.
+**🔗 Live app: https://tejaskrit-interview.app** — sign in with your email, add an API key from any supported provider (Groq has a free tier), and start an interview. It runs on Azure for Students; see [Production & deployment](#production--deployment) to host your own.
 
 > **Repository layout** — this project ships as **two folders in one repo**:
 > - `ai-interviewer/` — the FastAPI **backend** (LLM orchestration, scoring, analysis)
@@ -414,6 +414,7 @@ It installs ffmpeg and the Python deps, bakes in the MediaPipe models and runs a
      ```
 
   4. Back up `ENCRYPTION_KEY` from `deploy/azure/.env`. To update later: `git pull && cd deploy/azure && sudo docker compose up -d --build`.
+  5. **Custom domain (optional).** Add `A` records for the domain and `www` pointing at the VM's public IP, then in `deploy/azure/.env` set `DOMAIN=yourdomain` and, to keep the old address working, `REDIRECT_FROM=, old-label.region.cloudapp.azure.com` (a list that starts with a comma). Run `sudo docker compose up -d`: Caddy issues the new certificate and permanently redirects `www` and the old address to the domain. The live app uses a free first-year `.app` domain from the GitHub Student Developer Pack (Name.com offer).
 - **Any VPS** (Hetzner, DigitalOcean, Oracle Cloud's free Arm VM, …) — the same `deploy/azure` stack works on any Ubuntu server with Docker: run `bash deploy/azure/setup.sh` with your domain pointed at the server.
 - **Hugging Face Spaces** — Docker Spaces need a paid PRO plan since mid-2026. Spaces can only make outbound connections on ports 80, 443 and 8080, so **an external Postgres (port 5432) is unreachable**: leave `DATABASE_URL` unset and the app uses SQLite under `/data`. That data is wiped on every restart unless you attach a storage bucket mounted at `/data`. With PRO: create a *public* Docker Space, add the variables as Space secrets (`APP_URL=https://<user>-<space>.hf.space`), then deploy the committed code:
 

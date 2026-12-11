@@ -36,7 +36,7 @@ if [ ! -f .env ]; then
   DOMAIN=${DOMAIN:-}
   BREVO_API_KEY=${BREVO_API_KEY:-}
   EMAIL_FROM_ADDRESS=${EMAIL_FROM_ADDRESS:-}
-  [ -n "$DOMAIN" ] || read -rp "Domain (e.g. tejaskrit.centralindia.cloudapp.azure.com): " DOMAIN
+  [ -n "$DOMAIN" ] || read -rp "Domain (your own, e.g. tejaskrit-interview.app, or the VM's label.region.cloudapp.azure.com): " DOMAIN
   [ -n "$BREVO_API_KEY" ] || { read -rsp "Brevo API key: " BREVO_API_KEY; echo; }
   [ -n "$EMAIL_FROM_ADDRESS" ] || read -rp "Brevo verified sender email: " EMAIL_FROM_ADDRESS
   secret() { openssl rand -base64 48 | tr -d '\n/+=' | cut -c1-48; }
