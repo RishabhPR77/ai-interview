@@ -5,3 +5,10 @@
 	encode gzip
 	reverse_proxy app:8000
 }
+
+# www and any older addresses permanently redirect to the main domain, so links
+# that were shared before a domain change keep working. REDIRECT_FROM is an
+# optional list that starts with a comma, e.g. ", old.example.cloudapp.azure.com".
+www.{$DOMAIN}{$REDIRECT_FROM} {
+	redir https://{$DOMAIN}{uri} permanent
+}
