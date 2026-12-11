@@ -12,3 +12,15 @@
 www.{$DOMAIN}{$REDIRECT_FROM} {
 	redir https://{$DOMAIN}{uri} permanent
 }
+
+# Code Archaeologist, a separate app on this VM (Compose project "codearch" in ~/codearch).
+# Keep this block: without it that site stops loading. Caddy gets its certificate by itself.
+codearch.20-2-69-168.sslip.io {
+	encode zstd gzip
+	reverse_proxy codearch:10000 {
+		# The visitor's real address, for its rate limits. Caddy overwrites any X-Real-IP a visitor sends.
+		header_up X-Real-IP {remote_host}
+		# Send streamed answers (server-sent events) to the browser as they're written
+		flush_interval -1
+	}
+}
